@@ -35,7 +35,9 @@ class Cache:
         if not r:
             return None
 
-        if time.time() - r[2] > (ttl or self.ttl):
+        limit = self.ttl if ttl is None else ttl
+
+        if time.time() - r[2] > limit:
             return None
 
         return r[0], r[1]
